@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dhruvi 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  overflow: hidden; 
+  background: #0a0a2a;
+}
+
+/* MAIN PAGE */
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: #D8B9FF;
+  color: #4B0082;
+  position: relative;
+  z-index: 100;
+}
+
+h1 { font-size: 2.2rem; }
+#typewriter { margin: 15px; font-size: 1.1rem; max-width: 90%; min-height: 3em; }
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #4B0082;
+  margin: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+button:hover { transform: scale(1.1); background: #f0f0f0; }
+
+/* SURPRISE PAGE */
+/* .page2 {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  background: #0a0a2a;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+} */
+
+/* SURPRISE PAGE - DEEP SEA GLOW IMPROVISED */
+.page2 {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  /* CUSTOM COLORS: Deep Violet, Indigo, Midnight Blue, and Soft Plum */
+  background: linear-gradient(-45deg, #1a1a2e, #f37ceb, #7133ce, #6cd7a5);
+  background-size: 400% 400%;
+  animation: seaGlow 12s ease infinite;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes seaGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+/* COLLAGE WRAPPER */
+.collage-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.collage-wrapper img {
+  position: absolute;
+  width: 150px; 
+  height: 200px;
+  object-fit: cover; 
+  border: 4px solid white;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.collage-wrapper img:hover {
+  transform: scale(1.1) rotate(0deg) !important;
+  z-index: 100;
+}
+
+/* --- NON-OVERLAPPING POSITIONING (EDGES ONLY) --- */
+
+/* Top Edge */
+.img1 { top: 2%; left: 2%; transform: rotate(-8deg); }
+.img2 { top: 7%; left: 37%; transform: translateX(-50%) rotate(2deg); }
+.img3 { top: 10%; right: 4%; transform: rotate(8deg); }
+
+/* Left Side Edge */
+.img4 { top: 35%; left: 2%; transform: rotate(-12deg); }
+.img5 { bottom: 2%; left: 25%; transform: rotate(10deg); }
+
+/* Right Side Edge */
+.img6 { top: 10%; right: 20%; transform: rotate(12deg); }
+.img7 { bottom: 28%; right: 17%; transform: rotate(-10deg); }
+
+/* Bottom Edge */
+.img8 { bottom: 2%; left: 2%; transform: rotate(-5deg); }
+.img9 { bottom: 10%; left: 67%; transform: translateX(-50%) rotate(-3deg); }
+.img10 { bottom: 8%; right: 2%; transform: rotate(15deg); }
+
+/* Floating safely away from center box */
+.img11 { top: 36%; left: 18%; transform: rotate(-5deg); }
+
+/* CENTER BOX */
+.center-box {
+  position: relative;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+  color: white;
+  max-width: 380px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.cake { font-size: 70px; cursor: pointer; margin: 15px; }
+.quiz { margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #333;
+  padding: 16px;
+  border-radius: 20px;
+  display: none;
+  width: 85%;
+  max-width: 550px;
+  text-align: center;
+  z-index: 2000;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  z-index: 999;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Mobile: prevent crowding on small screens */
+@media (max-width: 768px) {
+  .collage-wrapper img { width: 100px; height: 133px; }
+  .img11, .img2, .img9 { display: none; } /* Remove center-line images on small screens */
+  .center-box { padding: 25px; max-width: 90%; }
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="audio.mp3">
+</audio>
+
+<div class="main" id="page1">
+  <h1>Happy Birthday Dhruvi 🎉</h1>
+  <p id="typewriter"></p>
+  <button onclick="nextPage()">Click here for Surprise!👀</button>
+</div>
+
+<div class="page2" id="page2">
+  <div class="collage-wrapper">
+    <img src="1.jpeg" class="img1">
+    <img src="2.jpeg" class="img2">
+    <img src="3.jpeg" class="img3">
+    <img src="4.jpeg" class="img4">
+    <img src="5.jpeg" class="img5">
+    <img src="8.jpeg" class="img6">
+    <img src="6.jpeg" class="img7">
+    <img src="9.jpeg" class="img8">
+    <img src="7.jpeg" class="img9">
+    <img src="11.jpeg" class="img10">
+    <img src="10.jpeg" class="img11">
+  </div>
+
+  <div class="center-box">
+    <h2 style="margin-bottom:10px;">Happy Birthday Bateku! 💖</h2>
+    <div class="cake" onclick="blow()">🎂</div>
+    <button onclick="showLetter()">💌 Open Letter</button>
+
+    <!-- <div class="quiz">
+      <p style="margin-bottom:10px;">Who loves you the most? 😌</p>
+      <button onclick="correct()">Me 😌</button>
+      <button onclick="wrong()">Someone else</button>
+    </div> -->
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <p style="line-height: 1.6;">
+    <strong>Dhuviiiiii💖</strong> <br><br>
+    Thank you for always being there for me Sarangheyooo unnii💜.  
+    No matter what happens, I’ll always be right here for you 🥺✨
+    I believe in you wholeheartedly. You are definately going to achieve whatever u want.🫶  
+    I love you more than words can ever explain💕
+    You are the best thing ever happened to me in Vadodara and best roommate.🥹
+  </p>
+  <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+const msg = "Happy Birthday💖Bateku... you are not just my best friend, you are my home, my safe place, and my happiness. Life feels softer and brighter with you in it. 🥺✨";
+let i = 0;
+function type() { 
+  if (i < msg.length) { 
+    document.getElementById("typewriter").innerHTML += msg[i]; 
+    i++; 
+    setTimeout(type, 40);
+  } 
+}
+type();
+
+function nextPage() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "flex";
+  document.getElementById("music").play().catch(e => console.log("Music play blocked by browser"));
+}
+
+function blow() { alert("Make a wish Bateku 🥺💖 I hope all your dreams come true ✨"); }
+function showLetter() { document.getElementById("popup").style.display = "block"; }
+function closePopup() { document.getElementById("popup").style.display = "none"; }
+function correct() { alert("Obviously me 😌💖 Your Bateku partner forever"); }
+function wrong() { alert("Wrong answer 😤"); }
+
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💚";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 600);
+</script>
+</body>
+</html>
